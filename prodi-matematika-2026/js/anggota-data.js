@@ -11,11 +11,11 @@
  * ---------------------------------------------------------
  */
 const ANGGOTA_DATA = [
-  { name: "Salman Jaysyu Rachman",  nim: "2610123001", role: "Pengurus",  jabatan: "Ketua Angkatan", photo: "asset/anggota/salman.jpg" },
+  { name: "Contoh Nama Satu",  nim: "2610123001", role: "Pengurus",  jabatan: "Ketua Angkatan", photo: "" },
   { name: "Contoh Nama Dua",   nim: "2610123002", role: "Pengurus",  jabatan: "Wakil Ketua",         photo: "" },
   { name: "Contoh Nama Tiga",  nim: "2610123003", role: "Pengurus",  jabatan: "Sekretaris",          photo: "" },
   { name: "Contoh Nama Empat", nim: "2610123004", role: "Pengurus",  jabatan: "Bendahara",           photo: "" },
-  { name: "Contoh Nama Lima",  nim: "2610123005", role: "Mahasiswa", jabatan: "",                    photo: "" },
+  { name: "Salman Jaysyu Rachman",  nim: "2610123005", role: "Mahasiswa", jabatan: "Belum Ada",      photo: "asset/anggota/salman.jpg" },
   { name: "Contoh Nama Enam",  nim: "2610123006", role: "Mahasiswa", jabatan: "",                    photo: "" },
   { name: "Contoh Nama Tujuh", nim: "2610123007", role: "Mahasiswa", jabatan: "",                    photo: "" },
   { name: "Contoh Nama Delapan", nim: "2610123008", role: "Mahasiswa", jabatan: "",                  photo: "" },
