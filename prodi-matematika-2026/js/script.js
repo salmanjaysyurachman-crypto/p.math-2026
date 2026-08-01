@@ -78,15 +78,15 @@ function initAnggotaPage() {
 }
 
 // ============================================================
-// Galeri page: placeholder tiles + lightbox
+// Galeri page: foto asli (kalau ada) atau kotak warna placeholder
 // ============================================================
 const GALERI_DATA = [
-  { caption: "Ospek & Pengenalan Kampus", ar: "4/3" },
-  { caption: "Kegiatan Belajar Bersama",  ar: "1/1" },
-  { caption: "Diskusi Kelompok Kalkulus", ar: "3/4" },
-  { caption: "Rapat Angkatan 2026",       ar: "4/3" },
-  { caption: "Praktikum & Workshop",      ar: "1/1" },
-  { caption: "Kegiatan Kekeluargaan",     ar: "3/4" },
+  { caption: "Kelompok Prisma",           ar: "4/3", image: "asset/anggota/prisma.jpg" },
+  { caption: "Kegiatan Belajar Bersama",  ar: "1/1", image: "" },
+  { caption: "Diskusi Kelompok Kalkulus", ar: "3/4", image: "" },
+  { caption: "Rapat Angkatan 2026",       ar: "4/3", image: "" },
+  { caption: "Praktikum & Workshop",      ar: "1/1", image: "" },
+  { caption: "Kegiatan Kekeluargaan",     ar: "3/4", image: "" },
 ];
 
 function initGaleriPage() {
@@ -96,8 +96,11 @@ function initGaleriPage() {
   GALERI_DATA.forEach((g, i) => {
     const item = document.createElement('div');
     item.className = 'gallery-item';
+    const inner = g.image
+      ? `<img class="ph" style="--ar:${g.ar}; object-fit:cover; width:100%;" src="${g.image}" alt="${g.caption}">`
+      : `<div class="ph" style="--ar:${g.ar}; background:${colorFor(g.caption + i)}">${g.caption}</div>`;
     item.innerHTML = `
-      <div class="ph" style="--ar:${g.ar}; background:${colorFor(g.caption + i)}">${g.caption}</div>
+      ${inner}
       <div class="caption">${g.caption}</div>
     `;
     item.addEventListener('click', () => openLightbox(g, i));
@@ -108,12 +111,23 @@ function initGaleriPage() {
 function openLightbox(g, i) {
   const box = document.getElementById('lightbox');
   if (!box) return;
-  box.querySelector('.ph').style.setProperty('--ar', g.ar);
-  box.querySelector('.ph').style.background = colorFor(g.caption + i);
-  box.querySelector('.ph').textContent = g.caption;
+  const ph = box.querySelector('.ph');
+  ph.style.setProperty('--ar', g.ar);
+  if (g.image) {
+    ph.style.background = 'none';
+    ph.textContent = '';
+    ph.style.backgroundImage = `url('${g.image}')`;
+    ph.style.backgroundSize = 'cover';
+    ph.style.backgroundPosition = 'center';
+  } else {
+    ph.style.backgroundImage = 'none';
+    ph.style.background = colorFor(g.caption + i);
+    ph.textContent = g.caption;
+  }
   box.querySelector('.lightbox-caption').textContent = g.caption;
   box.classList.add('open');
 }
+
 function closeLightbox() {
   document.getElementById('lightbox')?.classList.remove('open');
 }
