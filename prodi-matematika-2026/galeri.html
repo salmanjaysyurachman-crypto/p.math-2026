@@ -10,28 +10,46 @@
 </head>
 <body>
 
-<header class="site-header">
-  <div class="wrap nav">
-    <a class="brand" href="index.html">
+<header class="portal-header photo-header" style="--header-img: url('../img/header-angkatan26.jpg');">
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <span>FKIP · Universitas Tidar Magelang</span>
+      <span class="lang-pill">ID · Angkatan 26</span>
+    </div>
+  </div>
+
+  <div class="wrap portal-brand-row">
+    <a class="brand-lockup" href="index.html">
       <span class="mark">∑26</span>
-      <span>Pendidikan Matematika<small>Universitas Tidar · Angkatan 2026</small></span>
+      <span>
+        <strong>PENDIDIKAN MATEMATIKA</strong>
+        <small>Universitas Tidar · Angkatan 26</small>
+      </span>
     </a>
-    <nav>
-      <ul class="nav-links">
-        <li><a href="index.html">Beranda</a></li>
-        <li><a href="profil.html">Profil</a></li>
-        <li><a href="anggota.html">Anggota</a></li>
-        <li><a href="galeri.html">Galeri</a></li>
-      </ul>
-    </nav>
+    <div class="cohort-badge">ANGKATAN 26</div>
     <button class="nav-toggle" aria-label="Buka menu"><span></span></button>
+  </div>
+
+  <div class="nav-strip">
+    <div class="wrap nav-strip-inner">
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-links">
+          <li><a href="index.html">BERANDA</a></li>
+          <li><a href="profil.html">PROFIL</a></li>
+          <li><a href="index.html#pengurus">PENGURUS</a></li>
+          <li><a href="anggota.html">ANGGOTA</a></li>
+          <li><a href="galeri.html">GALERI</a></li>
+        </ul>
+      </nav>
+      <a class="nav-search" href="anggota.html#memberSearch" aria-label="Cari anggota">🔍</a>
+    </div>
   </div>
 </header>
 
 <div class="page-head wrap">
   <div class="eyebrow">Dokumentasi</div>
   <h1>Galeri Kegiatan</h1>
-  <p>Foto-foto ini mungkin hanya sekadar gambar ilusi yang bisa dilihat kapan pun kita mau, tapi ketahuilah ini juga saksi bahwa kita pernah bersama.</p>
+  <p>Momen-momen angkatan 2026. Klik salah satu untuk memperbesar. Ganti kotak warna di bawah dengan foto asli — lihat petunjuk di README.</p>
 </div>
 
 <section>
@@ -51,6 +69,7 @@
 <footer>
   <div class="wrap footer-inner">
     <span>© 2026 Pendidikan Matematika — Universitas Tidar, Magelang.</span>
+    <span>Foto dapat diganti di <code>js/script.js</code> (GALERI_DATA).</span>
   </div>
 </footer>
 
